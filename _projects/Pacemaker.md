@@ -15,12 +15,15 @@ technologies: MATLAB
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
+For my Systems Dynamics course final project, we worked in small groups to analyze and model a chosen system. Further information on the divion of labor can be found [here](#divison-of-labor).
+
 ## **Mending A Broken Heart**
 
 
 **Topic of Interest:** The Human Heart (Cardiovascular System)
 
 **Abstract:** 
+
 &nbsp;&nbsp;&nbsp;&nbsp;Cardiovascular disease is a widespread issue throughout the world, diagnosing a broad range of conditions creating irregularities in people’s cardiovascular systems. Solutions like implants and other devices have been developed to support regular blood flow through the body when irregularity occurs. We chose this topic because it seemed interesting to apply what we learned this semester to something that saves lives. We will learn more about cardiovascular disease and its effects on the human condition, especially in areas such as blood pressure or the heart’s ability to pump blood. We plan to study control inputs supplied by pacemakers and the control laws that define them. We plan on making a block diagram and a Python simulation to model a heart and a pacemaker’s reaction to irregular heartbeats, modeling the system as an analog to an RC circuit.
 
 ### **Blood Flow Through the Body**
@@ -236,6 +239,16 @@ The graph below shows absolute arterial pressure for 4 key scenarios. The shaded
 The graph below shows arterial pressure for missed heartbeat with and without pacemaker. Arterial pressure for regular heart beat included for reference. Missed beat occurs at approximately 8 seconds. Without pacemaker, arterial pressure falls below 50mmHg and at 10 seconds is approximately 10mmHg below reference. With pacemaker intervention, arterial pressure remains above 60mmHg and at 10 seconds is within 1mmHg of reference. 
 
 ![Simulation 3]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="100%"} 
+
+### **Division of Labor**
+
+Bilal Mahmood: Worked on creating the simulation for the heart as an RC circuit. Taking away the understanding that even abstract systems can be simplified in a way such that it can be simulated (human system to a circuit).
+
+Ira Geller: Worked on creating the ODEs and state space model of the heart as an RC circuit. Taking away that pacemakers are one of the many devices in our lives that use system dynamics to drive a certain desirable output.
+
+Yhanna Priester: Worked on finding realistic values for the various electric analogues to electric circuits for the heart and helped create the simulation. Taking away that it’s sometimes hard to simplify systems because coming up with realistic parameters poses many challenges.
+
+Gabe Anagnoson: Worked on establishing the connection between RC circuits and the human heart. Also created the block diagram. Taking away that pacemakers are a really interesting engineering device and something I might want to work on in my career.
 
 ## **References**
 
