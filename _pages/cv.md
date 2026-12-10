@@ -8,7 +8,7 @@ permalink: /cv/
 [Download my CV]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
 
 
-**Email:** [yp463@cornell.edu](mailto:yp463@cornell.edu) | | | **Phone:** +6319925988
+**Email:** [yp463@cornell.edu](mailto:yp463@cornell.edu) 
 
 ---
 
