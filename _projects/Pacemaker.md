@@ -15,7 +15,7 @@ technologies: MATLAB
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-For my Systems Dynamics course final project, we worked in small groups to analyze and model a chosen system. Further information on the divion of labor can be found [here](#divison-of-labor).
+For my Systems Dynamics course final project, we worked in small groups to analyze and model a chosen system. Further information on the divion of labor can be found [here](#division-of-labor).
 
 ## **Mending A Broken Heart**
 
@@ -240,7 +240,7 @@ The graph below shows arterial pressure for missed heartbeat with and without pa
 
 ![Simulation 3]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="100%"} 
 
-### **Division of Labor**
+## **Division of Labor**
 
 Bilal Mahmood: Worked on creating the simulation for the heart as an RC circuit. Taking away the understanding that even abstract systems can be simplified in a way such that it can be simulated (human system to a circuit).
 
