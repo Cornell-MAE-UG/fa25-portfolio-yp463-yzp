@@ -4,6 +4,17 @@ title: Pacemaker Model
 image: /assets/images/photos/Pacemaker.webp
 technologies: MATLAB
 ---
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)'], ['$', '$']],
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      processEscapes: true
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
 ## **Mending A Broken Heart**
 
 
@@ -16,11 +27,11 @@ technologies: MATLAB
 
 &nbsp;&nbsp;&nbsp;&nbsp;The flow of blood through the cardiovascular system follows a simple path. Oxygenated blood travels from the lungs to the Left Atrium in the heart, then to the Left Ventricle, where it is pumped to the rest of the Body, where the oxygen, nutrients, and hormones are used and exchanged for waste products. At this point the blood returns to the heart, received by the Right Atrium, then pumped back out by the Right Ventricle, to be cleaned and reoxygenated by the Lungs, at which point the cycle resets \[1\]. The kidneys and liver also play a role in cleaning and processing blood, but for the purposes of our modeling, this is the flow of the system we care about, also shown in the figure below.
 
-![Diagram of blood flow through the heart]({{ "/assets/images/photos/blood_flow.png" | relative_url }}){:width="50%"} 
+![Diagram of blood flow through the heart]({{ "/assets/images/photos/blood_flow.png" | relative_url }}){:width="100%"} 
 
 A pacemaker is used to correct an irregular heartbeat. It consists of a pulse generator and leads, which transmit the electrical impulses into the proper chambers of the heart to superimpose the proper heart beat timings over an irregular beat, forcing it back into the correct rhythm. Depending on the degree of irregularity the amount of leads and impulses transmitted changes, but generally the leads go to the right ventricles and transmit the signals from inside the heart, as shown in the image below \[2\].
 
-![Diagram of pacemaker]({{ "/assets/images/photos/pacemaker_diagram.png" | relative_url }}){:width="50%"} 
+![Diagram of pacemaker]({{ "/assets/images/photos/pacemaker_diagram.png" | relative_url }}){:width="100%"} 
 
 &nbsp;&nbsp;&nbsp;&nbsp;As it applies to our model, important pressures come from arterial pressure and venous pressure, which can be thought of as the pressure with which blood is pumped out by the heart, arterial, and the pressure with which blood returns to the heart, venous pressure. Their difference is the pressure difference across the body’s blood receiving process. The pacemaker serves mainly just as an input signal, affecting the timings of the heart pressures when irregularities occur, serving to force the function back to a normal beat.
 
@@ -29,9 +40,9 @@ A pacemaker is used to correct an irregular heartbeat. It consists of a pulse ge
 &nbsp;&nbsp;&nbsp;&nbsp;Modeling the heart as a RC circuit as explained by the two-element Windkessel Model \[3\]. This takes the volumetric flow from the heart as a time-dependent current input. The voltage as the pressure difference between arterial pressure and venous pressure. Resistance is modeled as the vascular resistance (in units of \[mmHg s/mL\]). And, capacitance is modeled as arterial compliance (in units of \[mL/mmHg\]). There is a slight limitation of this model, in that it can’t accurately describe aortic pressure and pressure in other specific locations \[4\]. This is okay though, as we just want to investigate overall blood pressure.
 
 #### **Circuit Diagram:**
-![Circuit Diagram]({{ "/assets/images/photos/circuit_diagram.png" | relative_url }}){:width="50%"}
+![Circuit Diagram]({{ "/assets/images/photos/circuit_diagram.png" | relative_url }}){:width="100%"}
 
-With $P_v$ and $C$ as constant, the ODEs describing the system can be formulated.
+With $$P_v$$ and $$C$$ as constant, the ODEs describing the system can be formulated.
 
 **Kirchoff's Current Law:**
 
@@ -65,7 +76,7 @@ $$
 \frac{dp}{dt} + \frac{1}{RC}\,p(t) = \frac{1}{C}\,Q_h(t)
 $$
 
-This is a linear, first-order, nonhomogeneous ODE. $Q_h$ is the forcing input with arterial pressure $p$ as the system state.
+This is a linear, first-order, nonhomogeneous ODE. $$Q_h$$ is the forcing input with arterial pressure $$p$$ as the system state.
 
 **Transfer Function:**
 
@@ -87,7 +98,7 @@ $$
 
 **State Space:**
 
-With $x(t) = p(t)$, $u(t) = Q_h(t)$, $y(t) = p(t)$
+With $$x(t) = p(t)$$, $$u(t) = Q_h(t)$$, $$y(t) = p(t)$$
 
 $$
 \dot{x}(t) = \frac{-1}{RC}\,x(t) + \frac{1}{C}\,u(t), \quad y(t) = x(t)
@@ -99,7 +110,7 @@ $$
 
 **Pressure decay between heartbeats:**
 
-Inflow, $Q_h(t) = 0$:
+Inflow, $$Q_h(t) = 0$$:
 
 $$
 \frac{dp}{dt} = \frac{-p}{RC}
@@ -120,7 +131,7 @@ $$
 The arterial pressure exponentially decays in between heartbeats in accordance with the above equation. Irregular/infrequent heartbeats can cause a larger decrease in pressure than what is healthy for a body, so the pacemaker helps bring back an ideal heartbeat pace to facilitate a regular heartbeat.
 
 ### **Block Diagram:**
-![Block Diagram]({{ "/assets/images/photos/block_diagram.png" | relative_url }}){:width="50%"} 
+![Block Diagram]({{ "/assets/images/photos/block_diagram.png" | relative_url }}){:width="100%"} 
 
 The block diagram for this system corresponds pretty directly to the concepts and equations stated previously. The input begins as a flow rate input on the right, flowing through the heart, modelling an actual beat. This is transformed into arterial pressure, by limiting the flow with the compliance of the arteries and an integrator transforming it into our arterial pressure. This then loops back into the system, as arterial pressure decays at a rate inverse to the vascular resistance and arterial compliance, limiting the flow allowed to generate arterial pressure, and giving us our complete block diagram.
 
@@ -186,14 +197,14 @@ A time step of 0.001 s is selected to provide sufficient numerical resolution fo
 
 ### **Simulation Analysis and Results:**
 
-To model the system described by our ODEs and state space model, we represent each heartbeat with a specific flow pulse $q_b$ at time $t_k$ with the following:
+To model the system described by our ODEs and state space model, we represent each heartbeat with a specific flow pulse $$q_b$$ at time $$t_k$$ with the following:
 
 $$
 Q_h(t) = \sum_{k=0}^{N} q_b(t - t_k)
 $$
 
 
-With stroke volume $SV$ and ejection duration $T_s$, this is the pulse function:
+With stroke volume $$SV$$ and ejection duration $$T_s$$, this is the pulse function:
 
 $$
 q_b(\Delta t) =
@@ -204,7 +215,7 @@ q_b(\Delta t) =
 $$
 
 
-The integral of $q_b$ over time $T_s$ therefore equals $SV$ such that each beat ejects the same volume. The pacemaker was modeled as a simple controller that looks at the time since the most recent heartbeat. If a heartbeat doesn’t occur as often as it should, the pacemaker then generates an additional heartbeat, assuming the pacemaker excites the heart as expected. Each of these generated heartbeats is modeled as having the same blood flow as a regular heartbeat.
+The integral of $$q_b$$ over time $$T_s$$ therefore equals $$SV$$ such that each beat ejects the same volume. The pacemaker was modeled as a simple controller that looks at the time since the most recent heartbeat. If a heartbeat doesn’t occur as often as it should, the pacemaker then generates an additional heartbeat, assuming the pacemaker excites the heart as expected. Each of these generated heartbeats is modeled as having the same blood flow as a regular heartbeat.
 
 Blood flow is therefore not modeled as a continuous sinusoidal input function, but instead as short pulses over a specific duration of time. Each pulse is modeled as a sin squared function for a smooth increase and decrease in blood flow.
 
@@ -214,17 +225,17 @@ We looked into 4 scenarios of a regular heartbeat, bradycardia, a missed heartbe
 
 The graph below shows the simulated response to the four conditions stated above. The left column shows the volumetric blood flow from each heart beat, the middle column shows where heartbeats occur (blue is regular, orange is pacemaker initiated), and the right column shows the arterial pressure using the models described above. The abnormal conditions were introduced between 5 and 15 seconds (the grey region).
 
-![Simulation 1]({{ "/assets/images/photos/pacemaker_sim1.png" | relative_url }}){:width="50%"} 
+![Simulation 1]({{ "/assets/images/photos/pacemaker_sim1.png" | relative_url }}){:width="100%"} 
 
 Overall, the graphs above show how heartbeat timing can lead to a loss in arterial pressure, but that pacemaker intervention can help mitigate those negative effects. We also see that the longer there is no intervention, arterial pressure will continue to drop. Although the model is simplified, the graphs above clearly demonstrate how feedback control is important in pacemakers.
 
 The graph below shows absolute arterial pressure for 4 key scenarios. The shaded region indicates the disturbance window. For uncorrected slow heartbeat, blood pressure falls below 40mmHg (out of healthy range). With correction via pacemaker, blood pressure remains above 60mmHg (within healthy range) at all times.
 
-![Simulation 2]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="50%"} 
+![Simulation 2]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="100%"} 
 
 The graph below shows arterial pressure for missed heartbeat with and without pacemaker. Arterial pressure for regular heart beat included for reference. Missed beat occurs at approximately 8 seconds. Without pacemaker, arterial pressure falls below 50mmHg and at 10 seconds is approximately 10mmHg below reference. With pacemaker intervention, arterial pressure remains above 60mmHg and at 10 seconds is within 1mmHg of reference. 
 
-![Simulation 3]({{ "/assets/images/photos/pacemaker_sim3.png" | relative_url }}){:width="50%"} 
+![Simulation 3]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="100%"} 
 
 ## **References**
 
