@@ -11,7 +11,7 @@ After that, we built a mock-up of our design. This allowed us to better visualiz
 
 Next, we created a [functional prototype](#functional-prototype) and documented our process.  
 
-Finally, we created a [client report](#client-report) summarizing our proposed solution, how it works,as well as our conclusions and recommendations.
+Finally, we created a [client report](#client-report) summarizing our proposed solution, how it works, as well as our conclusions and recommendations.
 
 
 ## **Client Pitch**
