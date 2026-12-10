@@ -224,7 +224,7 @@ The graph below shows absolute arterial pressure for 4 key scenarios. The shaded
 
 The graph below shows arterial pressure for missed heartbeat with and without pacemaker. Arterial pressure for regular heart beat included for reference. Missed beat occurs at approximately 8 seconds. Without pacemaker, arterial pressure falls below 50mmHg and at 10 seconds is approximately 10mmHg below reference. With pacemaker intervention, arterial pressure remains above 60mmHg and at 10 seconds is within 1mmHg of reference. 
 
-![Simulation 3]({{ "/assets/images/photos/pacemaker_sim2.png" | relative_url }}){:width="50%"} 
+![Simulation 3]({{ "/assets/images/photos/pacemaker_sim3.png" | relative_url }}){:width="50%"} 
 
 ## **References**
 
