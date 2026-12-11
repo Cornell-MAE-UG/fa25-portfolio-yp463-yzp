@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Torque Wrench Design
-image: /assets/images/photos/Pacemaker.webp
+image: /assets/images/photos/Torque_Wrench.webp
 technologies: MATLAB, Ansys
 ---
 
