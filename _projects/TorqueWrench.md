@@ -208,7 +208,7 @@ With a final design in mind, I used SpaceClaim to create a basic geometry for th
 
 ![Figure 6]({{ "/assets/images/photos/TR_fig6.png" | relative_url }})
 
-Figure 6: My final torque wrench geometry in SpaceClaim (3D view).
+Figure 6: My torque wrench geometry in SpaceClaim (3D view).
 
 ![Figure 7]({{ "/assets/images/photos/TR_fig7.png" | relative_url }})
 
