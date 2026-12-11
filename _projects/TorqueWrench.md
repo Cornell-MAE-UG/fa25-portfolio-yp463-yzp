@@ -70,7 +70,7 @@ nu = 0.29; % Poisson's ratio
 su = 370.E3; % tensile strength use yield or ultimate depending on material (psi)
 KIC = 15.E3; % fracture toughness (psi sqrt(in))
 sfatigue = 150.e3; % fatigue strength from Granta for 10^5 cycles, R = -1
-rho = 0.29 % psi
+rho = 0.29 % lbs per cubic inch
 cost = 6 % dollars per pound
 recyclable = 'yes' % look for check mark
 fresh_water_resistance = 'acceptable' % from database
@@ -114,7 +114,7 @@ The material I chose was AISI 6150, normalized low alloy steel. The fracture tou
 **Inputs (from MATLAB code):**
 
 ```matlab
-name = 'AISI 6150, annealed'; % material name
+name = 'AISI 6150, normalized'; % material name
 M = 600; % max torque (in-lbf)
 L = 16; % length from drive to where load applied (in)
 h0 = 0.4; % width at the drive (x = 0) (in)
