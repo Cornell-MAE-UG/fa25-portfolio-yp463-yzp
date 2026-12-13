@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Torque Wrench Design
-image: /assets/images/photos/Torque_Wrench.webp
+image: /assets/images/photos/Torque Wrench.webp
 technologies: MATLAB, Ansys
 ---
 
