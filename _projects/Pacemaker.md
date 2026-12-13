@@ -35,7 +35,7 @@ For my Systems Dynamics course final project, we worked in small groups to analy
 
 A pacemaker is used to correct an irregular heartbeat. It consists of a pulse generator and leads, which transmit the electrical impulses into the proper chambers of the heart to superimpose the proper heart beat timings over an irregular beat, forcing it back into the correct rhythm. Depending on the degree of irregularity the amount of leads and impulses transmitted changes, but generally the leads go to the right ventricles and transmit the signals from inside the heart, as shown in the image below \[2\].
 
-![Diagram of pacemaker]({{ "/assets/images/photos/pacemaker_diagram.png" | relative_url }}){:width="100%"} 
+![Diagram of pacemaker]({{ "/assets/images/photos/pacemaker_diagram.jpg" | relative_url }}){:width="100%"} 
 
 &nbsp;&nbsp;&nbsp;&nbsp;As it applies to our model, important pressures come from arterial pressure and venous pressure, which can be thought of as the pressure with which blood is pumped out by the heart, arterial, and the pressure with which blood returns to the heart, venous pressure. Their difference is the pressure difference across the body’s blood receiving process. The pacemaker serves mainly just as an input signal, affecting the timings of the heart pressures when irregularities occur, serving to force the function back to a normal beat.
 
