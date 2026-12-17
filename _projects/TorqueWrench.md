@@ -5,7 +5,7 @@ image: /assets/images/photos/Torque Wrench.webp
 technologies: MATLAB, Ansys
 ---
 
-# Torque Wrench Design Write-up
+
 
 ## Contents
 
